@@ -1,6 +1,7 @@
 # Results of past regattas, from 2022, when Linacre Boat Club started hosting
 # Tamesis, newest first. Rendered on the History page (docs/history.md) by
-# history_results() in main.py.
+# history_results() in main.py, and totted up into its league table by
+# history_table().
 #
 # Each year is either raced or cancelled; a cancelled year gives why, as a
 # note. Each event of a raced year (men, women) lists its final, winner first,

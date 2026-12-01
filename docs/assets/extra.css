@@ -949,7 +949,8 @@ iframe.tr-analytics {
   color: var(--md-default-fg-color--light);
 }
 
-.md-typeset .tr-history-results tr[class^="tr-place-"] td:first-child::before {
+.md-typeset .tr-history-results tr[class^="tr-place-"] td:first-child::before,
+.md-typeset .tr-league th[class^="tr-place-"]::before {
   content: "";
   display: inline-block;
   width: 0.6em;
@@ -958,15 +959,18 @@ iframe.tr-analytics {
   border-radius: 50%;
 }
 
-.md-typeset .tr-history-results .tr-place-1st td:first-child::before {
+.md-typeset .tr-history-results .tr-place-1st td:first-child::before,
+.md-typeset .tr-league th.tr-place-1st::before {
   background: #fbc117;
 }
 
-.md-typeset .tr-history-results .tr-place-2nd td:first-child::before {
+.md-typeset .tr-history-results .tr-place-2nd td:first-child::before,
+.md-typeset .tr-league th.tr-place-2nd::before {
   background: #b4b4b4;
 }
 
-.md-typeset .tr-history-results .tr-place-3rd td:first-child::before {
+.md-typeset .tr-history-results .tr-place-3rd td:first-child::before,
+.md-typeset .tr-league th.tr-place-3rd::before {
   background: #b87333;
 }
 
@@ -1006,6 +1010,98 @@ iframe.tr-analytics {
 
 .md-typeset .tr-history-results .tr-place-3rd .tr-blade {
   height: 1.9em;
+}
+
+/* League table at the foot of the History page (history_table() in
+   main.py): each club's places over the years, ranked like an Olympic medal
+   table, with the medal pips over the 1st to 3rd columns. It scrolls on its
+   own if a screen is too narrow for it. */
+.md-typeset .tr-league-wrap {
+  overflow-x: auto;
+}
+
+.md-typeset table.tr-league {
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.md-typeset .tr-league th,
+.md-typeset .tr-league td {
+  padding: 0.4em 0.7em;
+  border-bottom: 0.05rem solid var(--md-default-fg-color--lightest);
+  text-align: center;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.md-typeset .tr-league thead th {
+  color: var(--md-default-fg-color--light);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.md-typeset .tr-league thead th:nth-child(2),
+.md-typeset .tr-league tbody th {
+  text-align: left;
+}
+
+.md-typeset .tr-league tbody th {
+  font-weight: 400;
+}
+
+.md-typeset .tr-league td:first-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.md-typeset .tr-league .tr-zero {
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .tr-league .tr-club {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+/* The badges sit in a slot as wide as one badge (2:1), so the names line up
+   unless a club shows both its men's and women's badges. */
+.md-typeset .tr-league .tr-badges {
+  display: flex;
+  flex: none;
+  gap: 0.2em;
+  min-width: 3.4em;
+}
+
+.md-typeset .tr-league .tr-blade {
+  width: auto;
+  height: 1.7em;
+}
+
+/* Below Material's tablet width, closer columns and no badges (decorative,
+   as the names follow); on the narrowest phones, smaller type and no pips
+   too (the headings say the places), so the whole table fits down to
+   320 px without scrolling. */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .tr-league th,
+  .md-typeset .tr-league td {
+    padding: 0.4em 0.3em;
+  }
+
+  .md-typeset .tr-league .tr-badges {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 25em) {
+  .md-typeset table.tr-league {
+    font-size: 0.7rem;
+  }
+
+  .md-typeset .tr-league th[class^="tr-place-"]::before {
+    display: none;
+  }
 }
 
 /* Blade Colours page (docs/blades.md, rendered by blade_badges() in main.py):

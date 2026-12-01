@@ -113,7 +113,7 @@ LMH:
 LIN:
   name: Linacre
   colours:
-    - {name: Yellow, svg: "#FEF200", ral: "1023", ral_url: "https://www.ral-farben.de/en/colour/ral-classic/ral-1023/9102"}
+    - {name: Yellow, svg: "#F2BF05", ral: "1023", ral_url: "https://www.ral-farben.de/en/colour/ral-classic/ral-1023/9102"}
     - {name: Black, svg: "#000000"}
   variants:
     - design: Yellow, with a black diagonal cross from corner to corner.

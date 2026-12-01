@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100">
   <title>St Hilda's blade</title>
-  <!-- St Hilda's (SHI): navy, a white triangle in the tip's top corner, cut by a diagonal from the bottom of the tip. Drawn from the OURCs College Blade Colours chart (TT24). -->
+  <!-- St Hilda's (SHI): Oxford Blue, a white triangle in the tip's top corner, cut by a diagonal from the bottom of the tip. Drawn from the OURCs College Blade Colours chart (TT24). -->
   <!-- Dedicated to the public domain under CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ -->
   <metadata>
     <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:cc="http://creativecommons.org/ns#">
@@ -24,7 +24,7 @@
   </defs>
   <g clip-path="url(#badge)">
     <!-- Design -->
-    <rect x="-4" y="-4" width="208" height="108" fill="#0C0E49"/>
+    <rect x="-4" y="-4" width="208" height="108" fill="#002147"/>
     <path d="M-4 -4H96.72L-3.72 104H-4Z" fill="#FFFFFF"/>
     <!-- Finish: the same in every badge -->
     <rect width="200" height="100" fill="url(#sheen)"/>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100">
   <title>University blade</title>
-  <!-- University (UCO): navy, a gold cross whose arms flare into pointed horns. Drawn from the OURCs College Blade Colours chart (TT24). -->
+  <!-- University (UCO): Oxford Blue, a gold cross whose arms flare into pointed horns. Drawn from the OURCs College Blade Colours chart (TT24). -->
   <!-- Dedicated to the public domain under CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ -->
   <metadata>
     <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:cc="http://creativecommons.org/ns#">
@@ -24,7 +24,7 @@
   </defs>
   <g clip-path="url(#badge)">
     <!-- Design: one half arm, mirrored, then rotated through quarter turns about (52, 50) -->
-    <rect x="-4" y="-4" width="208" height="108" fill="#0C0E49"/>
+    <rect x="-4" y="-4" width="208" height="108" fill="#002147"/>
     <path d="M47.2 45.2V31A6 6 0 0 0 42.8 26.8 5.5 5.5 0 0 1 47.8 25.2 7 7 0 0 1 52 22 7 7 0 0 1 56.2 25.2 5.5 5.5 0 0 1 61.2 26.8 6 6 0 0 0 56.8 31V45.2H71A6 6 0 0 0 75.2 40.8 5.5 5.5 0 0 1 76.8 45.8 7 7 0 0 1 80 50 7 7 0 0 1 76.8 54.2 5.5 5.5 0 0 1 75.2 59.2 6 6 0 0 0 71 54.8H56.8V69A6 6 0 0 0 61.2 73.2 5.5 5.5 0 0 1 56.2 74.8 7 7 0 0 1 52 78 7 7 0 0 1 47.8 74.8 5.5 5.5 0 0 1 42.8 73.2 6 6 0 0 0 47.2 69V54.8H33A6 6 0 0 0 28.8 59.2 5.5 5.5 0 0 1 27.2 54.2 7 7 0 0 1 24 50 7 7 0 0 1 27.2 45.8 5.5 5.5 0 0 1 28.8 40.8 6 6 0 0 0 33 45.2Z" fill="#FBD854"/>
     <!-- Finish: the same in every badge -->
     <rect width="200" height="100" fill="url(#sheen)"/>

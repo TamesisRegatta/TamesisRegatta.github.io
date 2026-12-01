@@ -1,118 +1,337 @@
-# The OURCs college boat clubs, by their OURCs code: each club's name, as the
-# History page uses it (history.yml lists crews by these names), and a
-# description of its blade badge, for the Blade Colours page's alt text.
+# The OURCs college boat clubs, by their OURCs code, for the Blade Colours
+# page (blade_colours() in main.py) and the blade badges on the History page
+# (history.yml lists crews by these names).
 #
-# Each club has a blade badge in docs/assets/img/blades/: <CODE>.svg, or
-# <CODE>-M.svg and <CODE>-W.svg where its men's and women's blades differ,
-# described under "blades" as men and women. The badges show the blade's tip
-# at the left. history_results() and blade_badges() in main.py fail the build
-# if a club or badge is missing.
+# Each club has:
+#   name: as the History page uses it.
+#   colours: its named colours, in the order its cards list them after each
+#     variant's field colour (the colour its badge draws first), each with
+#     name: the colour's name, such as Oxford Blue;
+#     svg: the colour in the drawings, chosen by eye to resemble the real
+#       blade on screen (never converted from a RAL code);
+#     ral and ral_url (optional, together): the club's RAL paint reference
+#       and RAL's own page for it, whose address can't be worked out from the
+#       code;
+#     note (optional): shown under the colour's name.
+#   variants: one per distinct blade (one for most clubs), each with
+#     label (needed when there is more than one): such as Men's or 1st VIII;
+#     history (optional): men or women, the event whose crews use this badge
+#       on the History page (a club with one variant uses it for both);
+#     design: a description of the blade, also the badges' alt text;
+#     badge (optional): the badge's file name in docs/assets/img/blades/,
+#       without .svg; the club's code if not given;
+#     blade (optional): the blade drawing's file name, likewise, once drawn;
+#     status: legacy, taken from the OURCs College Blade Colours chart
+#       (TT24), or confirmed, checked with the club;
+#     confirmed (optional, with status confirmed): the month, as "YYYY-MM".
+#   combined (optional): for a club whose men's and women's blades differ,
+#     a badge with the women's in the top half and the men's below, used only
+#     on this website where men's and women's crews are counted together,
+#     such as the History page's league table.
+#
+# The badges show the blade's tip at the left. The build fails if a drawing
+# uses a colour (fill or stroke, between its "Design" and "Finish" comments)
+# that isn't in its club's colours, if a colour is unused or listed twice, or
+# if a file or a required field is missing.
 BAL:
   name: Balliol
-  blade: Navy, with red below a diagonal from the bottom left to the top right corner.
+  colours:
+    - {name: Oxford Blue, svg: "#002147"}
+    - {name: Red, svg: "#EB1C24"}
+  variants:
+    - design: Oxford Blue, with red below a diagonal from the bottom left to the top right corner.
+      status: legacy
 BRC:
   name: Brasenose
-  blade: Plain black.
+  colours:
+    - {name: Black, svg: "#000000"}
+  variants:
+    - design: Plain black.
+      status: legacy
 CHB:
   name: Christ Church
-  blade: Plain navy.
+  colours:
+    - {name: Oxford Blue, svg: "#002147"}
+  variants:
+    - design: Plain Oxford Blue.
+      status: legacy
 COO:
   name: Corpus Christi
-  blade: Navy, with two crimson stripes near the tip.
+  colours:
+    - {name: Oxford Blue, svg: "#002147"}
+    - {name: Crimson, svg: "#CD173A"}
+  variants:
+    - design: Oxford Blue, with two crimson stripes near the tip.
+      status: legacy
 EXC:
   name: Exeter
-  blade: Plain red.
+  colours:
+    - {name: Red, svg: "#EB1C24"}
+  variants:
+    - design: Plain red.
+      status: legacy
 GTM:
   name: Green Templeton
-  blade: Split corner to corner, green below and navy above, divided by a yellow band.
+  colours:
+    - {name: Green, svg: "#36B95B"}
+    - {name: Oxford Blue, svg: "#002147"}
+    - {name: Yellow, svg: "#E6D43A"}
+  variants:
+    - design: Split corner to corner, green below and Oxford Blue above, divided by a yellow band.
+      status: legacy
 HEC:
   name: Hertford
-  blade: Dark red, with two white stripes near the tip.
+  colours:
+    - {name: Dark red, svg: "#A7001A"}
+    - {name: White, svg: "#FFFFFF"}
+  variants:
+    - design: Dark red, with two white stripes near the tip.
+      status: legacy
 JEO:
   name: Jesus
-  blade: Plain green.
+  colours:
+    - {name: Green, svg: "#15983A"}
+  variants:
+    - design: Plain green.
+      status: legacy
 KEB:
   name: Keble
-  blade: White, with a red chevron near the tip, pointing away from it.
+  colours:
+    - {name: White, svg: "#FFFFFF"}
+    - {name: Red, svg: "#EB1C24"}
+  variants:
+    - design: White, with a red chevron near the tip, pointing away from it.
+      status: legacy
 LMH:
   name: Lady Margaret Hall
-  blade: Navy, with a thin yellow wedge pointing in from the middle of the end away from the tip.
+  colours:
+    - {name: Oxford Blue, svg: "#002147"}
+    - {name: Yellow, svg: "#FEF200"}
+  variants:
+    - design: Oxford Blue, with a thin yellow wedge pointing in from the middle of the end away from the tip.
+      status: legacy
 LIN:
   name: Linacre
-  blade: Yellow, with a black diagonal cross from corner to corner.
+  colours:
+    - {name: Yellow, svg: "#F2BF05", ral: "1023", ral_url: "https://www.ral-farben.de/en/colour/ral-classic/ral-1023/9102"}
+    - {name: Black, svg: "#000000"}
+  variants:
+    - design: Yellow, with a black diagonal cross from corner to corner.
+      status: confirmed
+      confirmed: "2026-12"
 LIC:
   name: Lincoln
-  blade: Navy, with a light blue band at the tip, and a thin light blue wedge pointing in from the middle of the other end.
+  colours:
+    - {name: Oxford Blue, svg: "#002147"}
+    - {name: Light blue, svg: "#03A7F1"}
+  variants:
+    - design: Oxford Blue, with a light blue band at the tip, and a thin light blue wedge pointing in from the middle of the other end.
+      status: legacy
 MAG:
   name: Magdalen
-  blade: Black, with a white lily with yellow stamens and a green stem near the tip.
+  colours:
+    - {name: Black, svg: "#000000"}
+    - {name: White, svg: "#FFFFFF"}
+    - {name: Yellow, svg: "#F3EC26"}
+    - {name: Green, svg: "#10963D"}
+  variants:
+    - design: Black, with a white lily with yellow stamens and a green stem near the tip.
+      status: legacy
 MAN:
   name: Mansfield
-  blade: Red, with a yellow cross near the tip, each of its arms ending in a smaller cross.
+  colours:
+    - {name: Red, svg: "#EB1C24"}
+    - {name: Yellow, svg: "#FEF200"}
+  variants:
+    - design: Red, with a yellow cross near the tip, each of its arms ending in a smaller cross.
+      status: legacy
 MER:
   name: Merton
-  blade: White, with a small purple cross near the tip.
+  colours:
+    - {name: White, svg: "#FFFFFF"}
+    - {name: Purple, svg: "#A0156E"}
+  variants:
+    - design: White, with a small purple cross near the tip.
+      status: legacy
 NEC:
   name: New College
-  blade: Purple, with two gold stripes near the tip.
+  colours:
+    - {name: Purple, svg: "#6C056C"}
+    - {name: Gold, svg: "#EBCA1B"}
+  variants:
+    - design: Purple, with two gold stripes near the tip.
+      status: legacy
 ORO:
   name: Oriel
-  blade: Navy, with two white stripes near the tip.
+  colours:
+    - {name: Oxford Blue, svg: "#002147"}
+    - {name: White, svg: "#FFFFFF"}
+  variants:
+    - design: Oxford Blue, with two white stripes near the tip.
+      status: legacy
 PMB:
   name: Pembroke
-  blade: White, with a pink band at the tip.
+  colours:
+    - {name: White, svg: "#FFFFFF"}
+    - {name: Pink, svg: "#FBAEC7"}
+  variants:
+    - design: White, with a pink band at the tip.
+      status: legacy
 QCO:
   name: Queen's
-  blade: Three horizontal bands, navy, white and navy.
+  colours:
+    - {name: Oxford Blue, svg: "#002147"}
+    - {name: White, svg: "#FFFFFF"}
+  variants:
+    - design: Three horizontal bands, Oxford Blue, white and Oxford Blue.
+      status: legacy
 RPC:
   name: Regent's Park
-  blade: Red, with a white Scandinavian cross, its upright near the tip.
+  colours:
+    - {name: Red, svg: "#EB1C24"}
+    - {name: White, svg: "#FFFFFF"}
+  variants:
+    - design: Red, with a white Scandinavian cross, its upright near the tip.
+      status: legacy
 SBH:
   name: Reuben
-  blade: White, with a navy stripe and a green stripe near the tip.
+  colours:
+    - {name: White, svg: "#FFFFFF"}
+    - {name: Oxford Blue, svg: "#002147"}
+    - {name: Green, svg: "#06952E"}
+  variants:
+    - design: White, with an Oxford Blue stripe and a green stripe near the tip.
+      status: legacy
 SAC:
   name: St Anne's
-  blade: Red, with a grey band at the tip.
+  colours:
+    - {name: Red, svg: "#EB1C24"}
+    - {name: Grey, svg: "#C3C3C3"}
+  variants:
+    - design: Red, with a grey band at the tip.
+      status: legacy
 SAY:
   name: St Antony's
-  blade: Yellow at the tip, then a black stripe, then red.
+  colours:
+    - {name: Yellow, svg: "#FEF200"}
+    - {name: Black, svg: "#000000"}
+    - {name: Red, svg: "#EB1C24"}
+  variants:
+    - design: Yellow at the tip, then a black stripe, then red.
+      status: legacy
 SCO:
   name: St Catherine's
-  blade: Light blue, with a red spiked wheel near the tip.
+  colours:
+    - {name: Light blue, svg: "#5BC9FC"}
+    - {name: Red, svg: "#9F041B"}
+  variants:
+    - design: Light blue, with a red spiked wheel near the tip.
+      status: legacy
 SEH:
   name: St Edmund Hall
-  blade: Pale yellow, with a red cross near the tip, its arms flaring into pointed ends.
+  colours:
+    - {name: Pale yellow, svg: "#FEDC6E"}
+    - {name: Red, svg: "#CB131C"}
+  variants:
+    - design: Pale yellow, with a red cross near the tip, its arms flaring into pointed ends.
+      status: legacy
 SHI:
   name: St Hilda's
-  blade: Navy, with a white triangle in the corner at the top of the tip.
+  colours:
+    - {name: Oxford Blue, svg: "#002147"}
+    - {name: White, svg: "#FFFFFF"}
+  variants:
+    - design: Oxford Blue, with a white triangle in the corner at the top of the tip.
+      status: legacy
 SHG:
   name: St Hugh's
-  blade: Navy, with a yellow triangle edged in white at the tip, pointing away from it.
+  colours:
+    - {name: Oxford Blue, svg: "#002147"}
+    - {name: White, svg: "#FFFFFF"}
+    - {name: Yellow, svg: "#FECA1A"}
+  variants:
+    - design: Oxford Blue, with a yellow triangle edged in white at the tip, pointing away from it.
+      status: legacy
 SJO:
   name: St John's
-  blade: Navy, with a white shield divided into quarters by a navy cross, near the tip.
+  colours:
+    - {name: Oxford Blue, svg: "#002147"}
+    - {name: White, svg: "#FFFFFF"}
+  variants:
+    - design: Oxford Blue, with a white shield divided into quarters by an Oxford Blue cross, near the tip.
+      status: legacy
 SPC:
   name: St Peter's
-  blades:
-    men: White, with a diagonal green band with a yellow centre stripe across the bottom corner of the tip.
-    women: Green, with two crossed yellow keys near the tip.
+  colours:
+    - {name: White, svg: "#FFFFFF"}
+    - {name: Green, svg: "#0AA233"}
+    - {name: Yellow, svg: "#FCE804"}
+  variants:
+    - label: Men's
+      history: men
+      design: White, with a diagonal green band with a yellow centre stripe across the bottom corner of the tip.
+      badge: SPC-M
+      status: legacy
+    - label: Women's
+      history: women
+      design: Green, with two crossed yellow keys near the tip.
+      badge: SPC-W
+      status: legacy
+  combined: SPC
 SOM:
   name: Somerville
-  blade: Red, with two black stripes near the tip.
+  colours:
+    - {name: Red, svg: "#EB1C24"}
+    - {name: Black, svg: "#000000"}
+  variants:
+    - design: Red, with two black stripes near the tip.
+      status: legacy
 TRO:
   name: Trinity
-  blade: Navy, with one white stripe near the tip.
+  colours:
+    - {name: Oxford Blue, svg: "#002147"}
+    - {name: White, svg: "#FFFFFF"}
+  variants:
+    - design: Oxford Blue, with one white stripe near the tip.
+      status: legacy
 UCO:
   name: University
-  blade: Navy, with a gold cross near the tip, its arms flaring into pointed ends.
+  colours:
+    - {name: Oxford Blue, svg: "#002147"}
+    - {name: Gold, svg: "#FBD854"}
+  variants:
+    - design: Oxford Blue, with a gold cross near the tip, its arms flaring into pointed ends.
+      status: legacy
 WAD:
   name: Wadham
-  blade: White, with a light blue cross near the tip, its arms widening outwards.
+  colours:
+    - {name: White, svg: "#FFFFFF"}
+    - {name: Light blue, svg: "#88DAFF"}
+  variants:
+    - design: White, with a light blue cross near the tip, its arms widening outwards.
+      status: legacy
 WOO:
   name: Wolfson
-  blade: Yellow, with one red stripe near the tip.
+  colours:
+    - {name: Yellow, svg: "#FEE600"}
+    - {name: Red, svg: "#EB1C24"}
+  variants:
+    - design: Yellow, with one red stripe near the tip.
+      status: legacy
 WRO:
   name: Worcester
-  blades:
-    men: Black, with a pink cross near the tip, its arms widening outwards.
-    women: Pink, with a black cross near the tip, its arms widening outwards.
+  colours:
+    - {name: Black, svg: "#000000"}
+    - {name: Pink, svg: "#FE7BA5"}
+  variants:
+    - label: Men's
+      history: men
+      design: Black, with a pink cross near the tip, its arms widening outwards.
+      badge: WRO-M
+      status: legacy
+    - label: Women's
+      history: women
+      design: Pink, with a black cross near the tip, its arms widening outwards.
+      badge: WRO-W
+      status: legacy
+  combined: WRO

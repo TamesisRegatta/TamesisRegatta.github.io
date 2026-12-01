@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100">
   <title>Linacre blade</title>
-  <!-- Linacre (LIN): yellow, a black saltire corner to corner. Drawn from the OURCs College Blade Colours chart (TT24). -->
+  <!-- Linacre (LIN): yellow, a black saltire corner to corner. Drawn from the OURCs College Blade Colours chart (TT24); the colours confirmed with the club in December 2026 (yellow is RAL 1023), the yellow chosen by eye to resemble the club's paint. -->
   <!-- Dedicated to the public domain under CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ -->
   <metadata>
     <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:cc="http://creativecommons.org/ns#">
@@ -24,7 +24,7 @@
   </defs>
   <g clip-path="url(#badge)">
     <!-- Design -->
-    <rect x="-4" y="-4" width="208" height="108" fill="#FEF200"/>
+    <rect x="-4" y="-4" width="208" height="108" fill="#F2BF05"/>
     <path d="M-13.86 5.37 204.02 114.31 213.86 94.63 -4.02 -14.31Z" fill="#000000"/>
     <path d="M213.86 5.37 -4.02 114.31 -13.86 94.63 204.02 -14.31Z" fill="#000000"/>
     <!-- Finish: the same in every badge -->

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100">
   <title>Lincoln blade</title>
-  <!-- Lincoln (LIC): navy, a light blue band at the tip and a light blue wedge centred on the neck end, pointing towards the tip. Drawn from the OURCs College Blade Colours chart (TT24). -->
+  <!-- Lincoln (LIC): Oxford Blue, a light blue band at the tip and a light blue wedge centred on the neck end, pointing towards the tip. Drawn from the OURCs College Blade Colours chart (TT24). -->
   <!-- Dedicated to the public domain under CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ -->
   <metadata>
     <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:cc="http://creativecommons.org/ns#">
@@ -24,7 +24,7 @@
   </defs>
   <g clip-path="url(#badge)">
     <!-- Design -->
-    <rect x="-4" y="-4" width="208" height="108" fill="#0C0E49"/>
+    <rect x="-4" y="-4" width="208" height="108" fill="#002147"/>
     <rect x="-4" y="-4" width="24" height="108" fill="#03A7F1"/>
     <path d="M116 50 204 39V61Z" fill="#03A7F1"/>
     <!-- Finish: the same in every badge -->

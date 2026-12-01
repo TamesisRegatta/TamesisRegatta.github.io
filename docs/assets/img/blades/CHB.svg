@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100">
   <title>Christ Church blade</title>
-  <!-- Christ Church (CHB): navy. Drawn from the OURCs College Blade Colours chart (TT24). -->
+  <!-- Christ Church (CHB): Oxford Blue. Drawn from the OURCs College Blade Colours chart (TT24). -->
   <!-- Dedicated to the public domain under CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ -->
   <metadata>
     <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:cc="http://creativecommons.org/ns#">
@@ -24,7 +24,7 @@
   </defs>
   <g clip-path="url(#badge)">
     <!-- Design -->
-    <rect x="-4" y="-4" width="208" height="108" fill="#0C0E49"/>
+    <rect x="-4" y="-4" width="208" height="108" fill="#002147"/>
     <!-- Finish: the same in every badge -->
     <rect width="200" height="100" fill="url(#sheen)"/>
     <rect x="3" y="3" width="194" height="94" rx="6" fill="none" stroke="url(#bevel)" stroke-width="6"/>

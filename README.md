@@ -43,7 +43,7 @@ Every pull request is built exactly as for a deploy, with PDFs and decks, and ch
 | `hooks/` | Build steps: the map PDF, tagged PDFs, PDF links, the draw's short link |
 | `overrides/` | Changes to Material's templates, each explained at its top |
 | `briefings/` | The Slidev decks and their theme |
-| `scripts/` | Tools for regenerating the course map |
+| `scripts/` | Tools for regenerating the course map, and in `scripts/video/` for the finals videos |
 | `tests/check_site.py` | Accessibility, privacy and PDF checks of the built site |
 
 Each script, hook and component explains itself at its top; read that before changing it.
@@ -97,6 +97,12 @@ The briefing decks are not checked yet, and the accessibility statement says so.
 The course map is drawn from Bernard Tao's Oxford Isis Maps, an Inkscape SVG that is not kept in this repository.
 `scripts/strip_map.py` extracts the layers the site uses into `docs/assets/map/`; the intermediate course and time trial, which the source lacks, are derived from its short course by the recipes in `scripts/courses/`, written by `scripts/lift_course.py` and `scripts/time_trial_recipe.py`.
 Each script's docstring says how to run it.
+
+## Finals video cards
+
+`scripts/video/render_card.mjs` renders a 4K start card (both crews, their badges and stations) or end card (the winner) for a final's video, as a still PNG and a 25fps PNG sequence to import into the video editor.
+It uses the blade badges, the logo and the site's font, and Playwright from `briefings/` (`npm ci` there first); its header says how to run it.
+Write the cards into `anim/` in the repo root, which is git-ignored.
 
 ## Briefing slides
 

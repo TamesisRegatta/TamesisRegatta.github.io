@@ -251,6 +251,31 @@ def define_env(env):
         # rather than the whole page scrolling sideways (extra.css).
         return f'<div class="risk-matrix-wrap"><table class="risk-matrix">{"".join(rows)}</table></div>'
 
+    club_codes = {club["name"]: code for code, club in env.variables["clubs"].items()}
+
+    def club_code(crew, where: str) -> str:
+        """The OURCs code of a crew's club in history.yml, where the crew is
+        named by its club's name in clubs.yml, optionally followed by a crew
+        letter ("Magdalen A")."""
+        name = str(crew)
+        code = club_codes.get(name) or club_codes.get(name.rsplit(" ", 1)[0])
+        if code is None:
+            raise ValueError(f"history.yml: {where}: no club named {name!r} in clubs.yml")
+        return code
+
+    def blade_stem(code: str, event: str) -> str:
+        """The file name, without .svg, of a club's blade badge for an event."""
+        blades_dir = Path(env.conf["docs_dir"]) / "assets" / "img" / "blades"
+        for stem in (code + _BLADE_SUFFIX[event], code):
+            if (blades_dir / f"{stem}.svg").is_file():
+                return stem
+        raise ValueError(f"no blade badge for {code} in {blades_dir}")
+
+    def blade_img(stem: str) -> str:
+        """A blade badge beside a club's name: decorative (empty alt), as the
+        name follows it in text."""
+        return f'<img class="tr-blade" src="/assets/img/blades/{stem}.svg" alt="" width="64" height="32">'
+
     @env.macro
     def history_results() -> str:
         """Past regattas from history.yml, newest first. Each year is a
@@ -258,20 +283,10 @@ def define_env(env):
         by why it was cancelled, or by each event's final and small final,
         with a link to the final's video if it has one."""
         youtube = _material_icon("fontawesome/brands/youtube")
-        blades_dir = Path(env.conf["docs_dir"]) / "assets" / "img" / "blades"
-        club_codes = {club["name"]: code for code, club in env.variables["clubs"].items()}
 
         def blade(year, crew, event):
-            """The crew's club's blade badge for the event, beside its name.
-            Decorative (empty alt), as the name follows it in text."""
-            name = str(crew)
-            code = club_codes.get(name) or club_codes.get(name.rsplit(" ", 1)[0])  # "Magdalen A"
-            if code is None:
-                raise ValueError(f"history.yml: {year} {event}: no club named {name!r} in clubs.yml")
-            for stem in (code + _BLADE_SUFFIX[event], code):
-                if (blades_dir / f"{stem}.svg").is_file():
-                    return f'<img class="tr-blade" src="/assets/img/blades/{stem}.svg" alt="" width="64" height="32">'
-            raise ValueError(f"no blade badge for {code} in {blades_dir}")
+            """The crew's club's blade badge for the event."""
+            return blade_img(blade_stem(club_code(crew, f"{year} {event}"), event))
 
         out = []
         for year in env.variables["history"]["years"]:
@@ -322,6 +337,50 @@ def define_env(env):
                 )
             out.append(f'<div class="tr-history-year">{"".join(events)}</div>\n')
         return "\n".join(out)
+
+    @env.macro
+    def history_table() -> str:
+        """Every club's places over the years raced in history.yml, men's and
+        women's crews together, ranked like an Olympic medal table: by the
+        number of 1st places, then 2nd, 3rd and 4th. Clubs level on all four
+        share a rank, shown as "=2", and are listed by name. A club whose men's
+        and women's blades differ shows both badges, women's first."""
+        places = [place for _, _, race_places in _HISTORY_RACES for place in race_places]
+        tallies = {}
+        for year in env.variables["history"]["years"]:
+            if year.get("status") != "raced":
+                continue
+            for event, _ in _HISTORY_EVENTS:
+                for race, _, race_places in _HISTORY_RACES:
+                    crews = (year.get(event) or {}).get(race) or []
+                    for place, crew in zip(race_places, crews):
+                        code = club_code(crew, f"{year['year']} {event}")
+                        tallies.setdefault(code, [0] * len(places))[places.index(place)] += 1
+        if not tallies:
+            return ""
+
+        clubs = env.variables["clubs"]
+        # Lists compare item by item, so more 1st places always wins, then
+        # more 2nd places, and so on.
+        ranked = sorted(tallies.items(), key=lambda t: ([-n for n in t[1]], clubs[t[0]]["name"].casefold()))
+        rows = []
+        for code, tally in ranked:
+            rank = 1 + sum(other > tally for other in tallies.values())
+            joint = sum(other == tally for other in tallies.values()) > 1
+            shown = f'<span aria-hidden="true">=</span><span class="tr-visually-hidden">joint </span>{rank}' if joint else str(rank)
+            badges = "".join(blade_img(stem) for stem in dict.fromkeys(blade_stem(code, event) for event, _ in _HISTORY_EVENTS))
+            counts = "".join(f'<td class="tr-zero">{n}</td>' if n == 0 else f"<td>{n}</td>" for n in tally)
+            rows.append(
+                f'<tr><td>{shown}</td><th scope="row"><span class="tr-club"><span class="tr-badges">{badges}</span>'
+                f'{html.escape(clubs[code]["name"])}</span></th>{counts}</tr>'
+            )
+        heads = "".join(f'<th scope="col" class="tr-place-{place}">{place}</th>' for place in places)
+        # The wrapper lets the table scroll on its own on a narrow screen,
+        # rather than the whole page scrolling sideways (extra.css).
+        return (
+            '<div class="tr-league-wrap"><table class="tr-league"><thead><tr><th scope="col">Rank</th>'
+            f'<th scope="col">Club</th>{heads}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+        )
 
     @env.macro
     def blade_badges() -> str:

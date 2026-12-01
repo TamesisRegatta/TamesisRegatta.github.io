@@ -1,11 +1,26 @@
 {#-
-  Extends Material's base template only to put Plausible Analytics in every
-  page's head, in Material's own analytics block (see "Privacy" in the
-  README). The script's address comes from extra.plausible in mkdocs.yml.
-  Plausible ignores visits from localhost, file: pages and automated browsers,
-  so local previews and the PDF export count nothing.
+  Extends Material's base template for two things.
+
+  Plausible Analytics in every page's head, in Material's own analytics block
+  (see "Privacy" in the README). The script's address comes from
+  extra.plausible in mkdocs.yml. Plausible ignores visits from localhost,
+  file: pages and automated browsers, so local previews and the PDF export
+  count nothing.
+
+  A site-wide banner above the header, in Material's announce block, with the
+  text of extra.announce in mkdocs.yml. Material only draws the banner when
+  the block has content, so an empty extra.announce removes it. Material's
+  print styles hide it, so it never appears in PDFs. It has no dismiss button:
+  Material's announce.dismiss feature keeps the dismissal in browser storage,
+  which the privacy policy and tests/check_site.py rule out.
 -#}
 {% extends "base.html" %}
+
+{% block announce %}
+  {%- if config.extra.announce -%}
+    {{ config.extra.announce }}
+  {%- endif -%}
+{% endblock %}
 
 {% block analytics %}
   {% if config.extra.plausible and config.extra.plausible.script %}

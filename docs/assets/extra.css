@@ -1117,6 +1117,16 @@ iframe.tr-analytics {
   min-width: 0;
 }
 
+/* The home page's winners' blades, centred in the column, each with its
+   caption centred under it */
+.md-typeset .tr-blade-pics-centred {
+  justify-content: center;
+}
+
+.md-typeset .tr-blade-pics-centred .tr-blade-variant {
+  text-align: center;
+}
+
 .md-typeset .tr-blade-pic img {
   display: block;
   width: 100%;

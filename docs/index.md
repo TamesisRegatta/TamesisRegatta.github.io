@@ -2,14 +2,30 @@
 icon: material/home-outline
 ---
 
-# Tamesis Regatta {{ dates.year }}
+# Tamesis Regatta
+
+Tamesis Regatta 2026 is over, and it was a pleasure to run.
+Thank you to everyone who made it happen: the senior umpires, marshals, first aiders and launch drivers, everyone at Race Desk, members of OURCs, and every crew, cox and coach who came out to race.
+
+Congratulations to Wolfson, winners of the women's event, and Keble, winners of the men's.
+
+<div class="tr-blade-pics tr-blade-pics-centred">
+<div class="tr-blade-pic"><img src="/assets/img/blades/WOO.svg" alt="" width="200" height="100"><span class="tr-blade-variant">Wolfson: women's winners</span></div>
+<div class="tr-blade-pic"><img src="/assets/img/blades/KEB.svg" alt="" width="200" height="100"><span class="tr-blade-variant">Keble: men's winners</span></div>
+</div>
+
+All the results, and a league table of every regatta since 2022, are on the [History](history.md) page.
+
+We hope to see you in 2027.
+
+## {{ dates.year }}
 
 Tamesis Regatta is Oxford's novice regatta, held on the Isis and organised by
 Linacre Boat Club. Racing is side-by-side over a short course from the
 Greenbank to the Cox Stone, and takes place from
 **{{ daterange(dates.regatta_start, dates.regatta_end) }}**.
 
-## Key dates
+### Key dates
 
 | What | When |
 | :--- | :--- |
@@ -25,7 +41,7 @@ Greenbank to the Cox Stone, and takes place from
 | Racing | {{ when(dates.regatta_start, dates.regatta_end) }} |
 | Awards ceremony, on Boathouse Island, near Race Desk | {{ when(dates.awards_ceremony, about=True) }} |
 
-## Documents
+### Documents
 
 - **[Course Map](map.md)**: an interactive map of the course, circulation and
   marshal positions.
@@ -48,7 +64,7 @@ the page. Spotted a mistake, or something unclear? Use the edit (pencil) button
 at the top of any page to suggest a change on GitHub, or email us using the
 contact details below.
 
-## Contact
+### Contact
 
 For any questions about the regatta, email the {{ roles.regatta_captains.title }}
 ({{ roles.regatta_captains.name }}) at

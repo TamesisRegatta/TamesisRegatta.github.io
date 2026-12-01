@@ -301,7 +301,7 @@ def define_env(env):
             for colour in club["colours"]:
                 svg = str(colour.get("svg", "")).upper()
                 if not colour.get("name") or not re.fullmatch(r"#[0-9A-F]{6}", svg):
-                    raise ValueError(f"clubs.yml: {code}: each colour needs a name and an svg value like #0C0E49")
+                    raise ValueError(f"clubs.yml: {code}: each colour needs a name and an svg value like #002147")
                 if svg in listed:
                     raise ValueError(f"clubs.yml: {code}: {svg} is listed twice")
                 if ("ral" in colour) != ("ral_url" in colour):

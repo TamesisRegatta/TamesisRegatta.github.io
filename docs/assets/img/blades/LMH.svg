@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100">
   <title>Lady Margaret Hall blade</title>
-  <!-- Lady Margaret Hall (LMH): navy, a yellow wedge centred on the neck end, pointing towards the tip. Drawn from the OURCs College Blade Colours chart (TT24). -->
+  <!-- Lady Margaret Hall (LMH): Oxford Blue, a yellow wedge centred on the neck end, pointing towards the tip. Drawn from the OURCs College Blade Colours chart (TT24). -->
   <!-- Dedicated to the public domain under CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ -->
   <metadata>
     <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:cc="http://creativecommons.org/ns#">
@@ -24,7 +24,7 @@
   </defs>
   <g clip-path="url(#badge)">
     <!-- Design -->
-    <rect x="-4" y="-4" width="208" height="108" fill="#0C0E49"/>
+    <rect x="-4" y="-4" width="208" height="108" fill="#002147"/>
     <path d="M116 50 204 39V61Z" fill="#FEF200"/>
     <!-- Finish: the same in every badge -->
     <rect width="200" height="100" fill="url(#sheen)"/>

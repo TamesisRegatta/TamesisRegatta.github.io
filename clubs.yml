@@ -6,7 +6,7 @@
 #   name: as the History page uses it.
 #   colours: its named colours, in the order its cards list them after each
 #     variant's field colour (the colour its badge draws first), each with
-#     name: the colour's name, such as Navy;
+#     name: the colour's name, such as Oxford Blue;
 #     svg: the colour in the drawings, chosen by eye to resemble the real
 #       blade on screen (never converted from a RAL code);
 #     ral and ral_url (optional, together): the club's RAL paint reference
@@ -36,10 +36,10 @@
 BAL:
   name: Balliol
   colours:
-    - {name: Navy, svg: "#0C0E49"}
+    - {name: Oxford Blue, svg: "#002147"}
     - {name: Red, svg: "#EB1C24"}
   variants:
-    - design: Navy, with red below a diagonal from the bottom left to the top right corner.
+    - design: Oxford Blue, with red below a diagonal from the bottom left to the top right corner.
       status: legacy
 BRC:
   name: Brasenose
@@ -51,17 +51,17 @@ BRC:
 CHB:
   name: Christ Church
   colours:
-    - {name: Navy, svg: "#0C0E49"}
+    - {name: Oxford Blue, svg: "#002147"}
   variants:
-    - design: Plain navy.
+    - design: Plain Oxford Blue.
       status: legacy
 COO:
   name: Corpus Christi
   colours:
-    - {name: Navy, svg: "#0C0E49"}
+    - {name: Oxford Blue, svg: "#002147"}
     - {name: Crimson, svg: "#CD173A"}
   variants:
-    - design: Navy, with two crimson stripes near the tip.
+    - design: Oxford Blue, with two crimson stripes near the tip.
       status: legacy
 EXC:
   name: Exeter
@@ -74,10 +74,10 @@ GTM:
   name: Green Templeton
   colours:
     - {name: Green, svg: "#36B95B"}
-    - {name: Navy, svg: "#0C0E49"}
+    - {name: Oxford Blue, svg: "#002147"}
     - {name: Yellow, svg: "#E6D43A"}
   variants:
-    - design: Split corner to corner, green below and navy above, divided by a yellow band.
+    - design: Split corner to corner, green below and Oxford Blue above, divided by a yellow band.
       status: legacy
 HEC:
   name: Hertford
@@ -105,10 +105,10 @@ KEB:
 LMH:
   name: Lady Margaret Hall
   colours:
-    - {name: Navy, svg: "#0C0E49"}
+    - {name: Oxford Blue, svg: "#002147"}
     - {name: Yellow, svg: "#FEF200"}
   variants:
-    - design: Navy, with a thin yellow wedge pointing in from the middle of the end away from the tip.
+    - design: Oxford Blue, with a thin yellow wedge pointing in from the middle of the end away from the tip.
       status: legacy
 LIN:
   name: Linacre
@@ -122,10 +122,10 @@ LIN:
 LIC:
   name: Lincoln
   colours:
-    - {name: Navy, svg: "#0C0E49"}
+    - {name: Oxford Blue, svg: "#002147"}
     - {name: Light blue, svg: "#03A7F1"}
   variants:
-    - design: Navy, with a light blue band at the tip, and a thin light blue wedge pointing in from the middle of the other end.
+    - design: Oxford Blue, with a light blue band at the tip, and a thin light blue wedge pointing in from the middle of the other end.
       status: legacy
 MAG:
   name: Magdalen
@@ -164,10 +164,10 @@ NEC:
 ORO:
   name: Oriel
   colours:
-    - {name: Navy, svg: "#0C0E49"}
+    - {name: Oxford Blue, svg: "#002147"}
     - {name: White, svg: "#FFFFFF"}
   variants:
-    - design: Navy, with two white stripes near the tip.
+    - design: Oxford Blue, with two white stripes near the tip.
       status: legacy
 PMB:
   name: Pembroke
@@ -180,10 +180,10 @@ PMB:
 QCO:
   name: Queen's
   colours:
-    - {name: Navy, svg: "#0C0E49"}
+    - {name: Oxford Blue, svg: "#002147"}
     - {name: White, svg: "#FFFFFF"}
   variants:
-    - design: Three horizontal bands, navy, white and navy.
+    - design: Three horizontal bands, Oxford Blue, white and Oxford Blue.
       status: legacy
 RPC:
   name: Regent's Park
@@ -197,10 +197,10 @@ SBH:
   name: Reuben
   colours:
     - {name: White, svg: "#FFFFFF"}
-    - {name: Navy, svg: "#0C0E49"}
+    - {name: Oxford Blue, svg: "#002147"}
     - {name: Green, svg: "#06952E"}
   variants:
-    - design: White, with a navy stripe and a green stripe near the tip.
+    - design: White, with an Oxford Blue stripe and a green stripe near the tip.
       status: legacy
 SAC:
   name: St Anne's
@@ -238,27 +238,27 @@ SEH:
 SHI:
   name: St Hilda's
   colours:
-    - {name: Navy, svg: "#0C0E49"}
+    - {name: Oxford Blue, svg: "#002147"}
     - {name: White, svg: "#FFFFFF"}
   variants:
-    - design: Navy, with a white triangle in the corner at the top of the tip.
+    - design: Oxford Blue, with a white triangle in the corner at the top of the tip.
       status: legacy
 SHG:
   name: St Hugh's
   colours:
-    - {name: Navy, svg: "#0C0E49"}
+    - {name: Oxford Blue, svg: "#002147"}
     - {name: White, svg: "#FFFFFF"}
     - {name: Yellow, svg: "#FECA1A"}
   variants:
-    - design: Navy, with a yellow triangle edged in white at the tip, pointing away from it.
+    - design: Oxford Blue, with a yellow triangle edged in white at the tip, pointing away from it.
       status: legacy
 SJO:
   name: St John's
   colours:
-    - {name: Navy, svg: "#0C0E49"}
+    - {name: Oxford Blue, svg: "#002147"}
     - {name: White, svg: "#FFFFFF"}
   variants:
-    - design: Navy, with a white shield divided into quarters by a navy cross, near the tip.
+    - design: Oxford Blue, with a white shield divided into quarters by an Oxford Blue cross, near the tip.
       status: legacy
 SPC:
   name: St Peter's
@@ -289,18 +289,18 @@ SOM:
 TRO:
   name: Trinity
   colours:
-    - {name: Navy, svg: "#0C0E49"}
+    - {name: Oxford Blue, svg: "#002147"}
     - {name: White, svg: "#FFFFFF"}
   variants:
-    - design: Navy, with one white stripe near the tip.
+    - design: Oxford Blue, with one white stripe near the tip.
       status: legacy
 UCO:
   name: University
   colours:
-    - {name: Navy, svg: "#0C0E49"}
+    - {name: Oxford Blue, svg: "#002147"}
     - {name: Gold, svg: "#FBD854"}
   variants:
-    - design: Navy, with a gold cross near the tip, its arms flaring into pointed ends.
+    - design: Oxford Blue, with a gold cross near the tip, its arms flaring into pointed ends.
       status: legacy
 WAD:
   name: Wadham

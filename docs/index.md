@@ -20,10 +20,9 @@ We hope to see you in 2027.
 
 ## {{ dates.year }}
 
-Tamesis Regatta is Oxford's novice regatta, held on the Isis and organised by
-Linacre Boat Club. Racing is side-by-side over a short course from the
-Greenbank to the Cox Stone, and takes place from
-**{{ daterange(dates.regatta_start, dates.regatta_end) }}**.
+Tamesis Regatta is Oxford's novice regatta, held on the Isis and organised by Linacre Boat Club.
+Racing is side-by-side over a short course from the Greenbank to the Cox Stone.
+The {{ dates.year }} regatta ran from **{{ daterange(dates.regatta_start, dates.regatta_end) }}**.
 
 ### Key dates
 

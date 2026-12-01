@@ -16,7 +16,6 @@ This covers the drawings only, not the colleges' names, arms or trade marks.
 
 I plan to draw new, more accurate vectors of the blades themselves, and would love your help.
 If you can, please email [{{ contact.email }}](mailto:{{ contact.email }}) a high-resolution photo of your club's blade, and of any variants, such as 1st and 2nd boats or men's and women's blades.
-**Please only send photos after the regatta, which ends on {{ dates.regatta_end | ukdate }}.**
 A photo taken square-on against a plain background that contrasts with the blade works best.
 Please include anything definitive you know about the design, such as named colours or RAL codes.
 I will use the photos only as references for the new drawings, which will also be free for anyone to use under CC0, and won't publish the photos themselves.

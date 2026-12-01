@@ -17,6 +17,7 @@ obfuscated: it lives in event.yml and is rendered as a normal mailto: link.
 
 import base64
 import html
+import re
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -114,9 +115,18 @@ _HISTORY_RACES = (
     ("small_final", "Small final", ("3rd", "4th")),
 )
 
-# Where a club's blade badge differs between its men's and women's crews, the
-# badge file carries this suffix for the event (BAL.svg, but WRO-M.svg).
-_BLADE_SUFFIX = {"men": "-M", "women": "-W"}
+# The blade drawings and badges, and the colours a drawing uses: every fill or
+# stroke colour between its "Design" and "Finish" comments (see clubs.yml).
+_BLADES_DIR = ("assets", "img", "blades")
+_DESIGN = re.compile(r"<!-- Design.*?(?=<!-- Finish)", re.S)
+_DESIGN_COLOUR = re.compile(r'(?:fill|stroke)="(#[0-9A-Fa-f]{6})"')
+
+# Where each variant's details came from, as clubs.yml's status gives it: the
+# label on its card on the Blade Colours page, and the label's icon.
+_BLADE_STATUS = {
+    "confirmed": ("Confirmed with the club", "material/check-decagram"),
+    "legacy": ("From the OURCs chart (2024)", "material/history"),
+}
 
 
 def _material_icon(name: str) -> str:
@@ -251,7 +261,8 @@ def define_env(env):
         # rather than the whole page scrolling sideways (extra.css).
         return f'<div class="risk-matrix-wrap"><table class="risk-matrix">{"".join(rows)}</table></div>'
 
-    club_codes = {club["name"]: code for code, club in env.variables["clubs"].items()}
+    clubs = env.variables["clubs"]
+    club_codes = {club["name"]: code for code, club in clubs.items()}
 
     def club_code(crew, where: str) -> str:
         """The OURCs code of a crew's club in history.yml, where the crew is
@@ -263,13 +274,96 @@ def define_env(env):
             raise ValueError(f"history.yml: {where}: no club named {name!r} in clubs.yml")
         return code
 
-    def blade_stem(code: str, event: str) -> str:
-        """The file name, without .svg, of a club's blade badge for an event."""
-        blades_dir = Path(env.conf["docs_dir"]) / "assets" / "img" / "blades"
-        for stem in (code + _BLADE_SUFFIX[event], code):
-            if (blades_dir / f"{stem}.svg").is_file():
-                return stem
-        raise ValueError(f"no blade badge for {code} in {blades_dir}")
+    def drawing_colours(stem: str, where: str) -> list:
+        """The colours a blade drawing or badge uses in its design, in the
+        order they are drawn, so the field colour usually comes first."""
+        path = Path(env.conf["docs_dir"], *_BLADES_DIR, f"{stem}.svg")
+        if not path.is_file():
+            raise ValueError(f"clubs.yml: {where}: no drawing {path}")
+        design = _DESIGN.search(path.read_text(encoding="utf-8"))
+        if design is None:
+            raise ValueError(f"{path}: no <!-- Design --> and <!-- Finish --> comments")
+        return list(dict.fromkeys(c.upper() for c in _DESIGN_COLOUR.findall(design.group(0))))
+
+    def variant_stems(code: str, variant: dict) -> list:
+        """A variant's badge, then its blade drawing if it has one."""
+        return [variant.get("badge", code)] + ([variant["blade"]] if variant.get("blade") else [])
+
+    def check_clubs() -> None:
+        """Fails the build on a mistake in clubs.yml: a missing field or file,
+        a malformed value, or a colour that a drawing uses but the club
+        doesn't list, or that the club lists but nothing uses."""
+        for code, club in clubs.items():
+            for key in ("name", "colours", "variants"):
+                if not club.get(key):
+                    raise ValueError(f"clubs.yml: {code} has no {key}")
+            listed = {}
+            for colour in club["colours"]:
+                svg = str(colour.get("svg", "")).upper()
+                if not colour.get("name") or not re.fullmatch(r"#[0-9A-F]{6}", svg):
+                    raise ValueError(f"clubs.yml: {code}: each colour needs a name and an svg value like #0C0E49")
+                if svg in listed:
+                    raise ValueError(f"clubs.yml: {code}: {svg} is listed twice")
+                if ("ral" in colour) != ("ral_url" in colour):
+                    raise ValueError(f"clubs.yml: {code} {colour['name']}: ral and ral_url go together")
+                if "ral" in colour and not re.fullmatch(r"\d{4}", str(colour["ral"])):
+                    raise ValueError(f"clubs.yml: {code} {colour['name']}: ral must be four digits, quoted")
+                if "ral_url" in colour and not str(colour["ral_url"]).startswith("https://www.ral-farben.de/"):
+                    raise ValueError(f"clubs.yml: {code} {colour['name']}: ral_url must be RAL's page for it")
+                listed[svg] = colour
+            variants = club["variants"]
+            if len(variants) > 1 and not all(v.get("label") for v in variants):
+                raise ValueError(f"clubs.yml: {code}: with more than one variant, each needs a label")
+            histories = [v["history"] for v in variants if "history" in v]
+            if any(h not in ("men", "women") for h in histories) or len(set(histories)) < len(histories):
+                raise ValueError(f"clubs.yml: {code}: history must be men or women, once each")
+            drawings = []
+            for v in variants:
+                where = f"{code} {v.get('label', '')}".strip()
+                if not v.get("design"):
+                    raise ValueError(f"clubs.yml: {where} has no design")
+                if v.get("status") not in _BLADE_STATUS:
+                    raise ValueError(f"clubs.yml: {where}: status must be one of {', '.join(_BLADE_STATUS)}")
+                if "confirmed" in v and (v["status"] != "confirmed" or not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", str(v["confirmed"]))):
+                    raise ValueError(f'clubs.yml: {where}: confirmed is a month, "YYYY-MM", with status confirmed')
+                drawings += [(stem, where) for stem in variant_stems(code, v)]
+            if club.get("combined"):
+                if len(variants) < 2:
+                    raise ValueError(f"clubs.yml: {code}: a combined badge needs more than one variant")
+                drawings.append((club["combined"], f"{code} combined"))
+            used = set()
+            for stem, where in drawings:
+                colours = drawing_colours(stem, where)
+                unlisted = [c for c in colours if c not in listed]
+                if unlisted:
+                    raise ValueError(f"clubs.yml: {where}: {stem}.svg uses {', '.join(unlisted)}, not in {code}'s colours")
+                used.update(colours)
+            unused = [c["name"] for svg, c in listed.items() if svg not in used]
+            if unused:
+                raise ValueError(f"clubs.yml: {code}: {', '.join(unused)} not used in any drawing")
+
+    check_clubs()
+
+    def history_badge(code: str, event: str) -> str:
+        """The badge for a club's crews in an event on the History page: its
+        variant for that event, or its only variant."""
+        variants = clubs[code]["variants"]
+        for v in variants:
+            if v.get("history") == event:
+                return v.get("badge", code)
+        if len(variants) == 1:
+            return variants[0].get("badge", code)
+        raise ValueError(f"clubs.yml: {code} has no variant with history: {event}")
+
+    def club_badge(code: str) -> str:
+        """The badge for a club's crews counted together, men's and women's:
+        its combined badge, or its only variant's."""
+        club = clubs[code]
+        if club.get("combined"):
+            return club["combined"]
+        if len(club["variants"]) == 1:
+            return club["variants"][0].get("badge", code)
+        raise ValueError(f"clubs.yml: {code} has more than one variant, so needs a combined badge")
 
     def blade_img(stem: str) -> str:
         """A blade badge beside a club's name: decorative (empty alt), as the
@@ -286,7 +380,7 @@ def define_env(env):
 
         def blade(year, crew, event):
             """The crew's club's blade badge for the event."""
-            return blade_img(blade_stem(club_code(crew, f"{year} {event}"), event))
+            return blade_img(history_badge(club_code(crew, f"{year} {event}"), event))
 
         out = []
         for year in env.variables["history"]["years"]:
@@ -344,7 +438,7 @@ def define_env(env):
         women's crews together, ranked like an Olympic medal table: by the
         number of 1st places, then 2nd, 3rd and 4th. Clubs level on all four
         share a rank, shown as "=2", and are listed by name. A club whose men's
-        and women's blades differ shows both badges, women's first."""
+        and women's blades differ shows its combined badge."""
         places = [place for _, _, race_places in _HISTORY_RACES for place in race_places]
         tallies = {}
         for year in env.variables["history"]["years"]:
@@ -359,7 +453,6 @@ def define_env(env):
         if not tallies:
             return ""
 
-        clubs = env.variables["clubs"]
         # Lists compare item by item, so more 1st places always wins, then
         # more 2nd places, and so on.
         ranked = sorted(tallies.items(), key=lambda t: ([-n for n in t[1]], clubs[t[0]]["name"].casefold()))
@@ -368,7 +461,7 @@ def define_env(env):
             rank = 1 + sum(other > tally for other in tallies.values())
             joint = sum(other == tally for other in tallies.values()) > 1
             shown = f'<span aria-hidden="true">=</span><span class="tr-visually-hidden">joint </span>{rank}' if joint else str(rank)
-            badges = "".join(blade_img(stem) for stem in dict.fromkeys(blade_stem(code, event) for event, _ in _HISTORY_EVENTS))
+            badges = blade_img(club_badge(code))
             counts = "".join(f'<td class="tr-zero">{n}</td>' if n == 0 else f"<td>{n}</td>" for n in tally)
             rows.append(
                 f'<tr><td>{shown}</td><th scope="row"><span class="tr-club"><span class="tr-badges">{badges}</span>'
@@ -383,36 +476,73 @@ def define_env(env):
         )
 
     @env.macro
-    def blade_badges() -> str:
-        """Every club's blade badge from clubs.yml, in order of club name. Each
-        club is a Markdown heading, so it is in the page's table of contents,
-        followed by its OURCs code and its badge. A club whose men's and
-        women's blades differ shows both side by side, women's first as on the
-        History page. Each badge links to its SVG file, and its alt text
-        describes the design."""
-        blades_dir = Path(env.conf["docs_dir"]) / "assets" / "img" / "blades"
-        clubs = sorted(env.variables["clubs"].items(), key=lambda c: c[1]["name"].casefold())
+    def blade_colours() -> str:
+        """Every club in clubs.yml, in order of name, for the Blade Colours
+        page. Each club is a Markdown heading, so it is in the page's table of
+        contents, followed by its OURCs code and a card for each variant: its
+        label (raw HTML, so not in the contents) and where its details came
+        from; its badge and, once drawn, its blade drawing, each linking to its
+        SVG file, with the design as alt text; and the colours it uses (the
+        field colour, drawn first, then the rest in the club's order), each
+        with its name, any RAL code (linking to RAL's page)
+        and note, and its value in the drawings. A club with a combined badge
+        ends with a card for it, saying what it is for."""
+        icons = {status: _material_icon(icon) for status, (_, icon) in _BLADE_STATUS.items()}
+
+        def picture(stem: str, alt: str, cls: str = "") -> str:
+            src = f"/assets/img/blades/{stem}.svg"
+            size = 'width="200" height="100"' if not cls else ""
+            return f'<a{cls} href="{src}"><img src="{src}" alt="{html.escape(alt)}" {size}></a>'
+
         out = []
-        for code, club in clubs:
+        for code, club in sorted(clubs.items(), key=lambda c: c[1]["name"].casefold()):
             name = club["name"]
-            if "blades" in club:
-                badges = [(code + _BLADE_SUFFIX[event], label, club["blades"][event]) for event, label in _HISTORY_EVENTS]
-            else:
-                badges = [(code, None, club["blade"])]
-            pics = []
-            for stem, label, design in badges:
-                if not (blades_dir / f"{stem}.svg").is_file():
-                    raise ValueError(f"clubs.yml: no blade badge {stem}.svg in {blades_dir}")
-                whose = f"{name} {label.lower()}" if label else name
-                pic = (
-                    f'<a href="/assets/img/blades/{stem}.svg"><img src="/assets/img/blades/{stem}.svg" '
-                    f'alt="{html.escape(whose)} blade: {html.escape(design)}" width="200" height="100"></a>'
+            listed = {str(c["svg"]).upper(): c for c in club["colours"]}
+            cards = []
+            for v in club["variants"]:
+                label = v.get("label")
+                whose = f"{name} {label[0].lower()}{label[1:]}" if label else name
+                text, _ = _BLADE_STATUS[v["status"]]
+                if v.get("confirmed"):
+                    year, month = (int(n) for n in str(v["confirmed"]).split("-"))
+                    text += f", {date(year, month, 1):%B %Y}"
+                head = (f"<h3>{html.escape(label)}</h3>" if label else "") + (
+                    f'<span class="tr-status tr-status-{v["status"]}">{icons[v["status"]]}{text}</span>'
                 )
-                if label:
-                    pic += f'<span class="tr-blade-variant">{label}</span>'
-                pics.append(f'<div class="tr-blade-pic">{pic}</div>')
-            out.append(
-                f"## {name}\n\n`{code}`\n\n"
-                f'<div class="tr-blade-pics">{"".join(pics)}</div>\n'
-            )
+                pics = picture(v.get("badge", code), f"{whose} blade badge: {v['design']}")
+                if v.get("blade"):
+                    pics += picture(v["blade"], f"{whose} blade: {v['design']}", ' class="tr-blade-drawing"')
+                # The field colour (drawn first), then the rest in the club's order.
+                drawn = list(dict.fromkeys(c for stem in variant_stems(code, v) for c in drawing_colours(stem, code)))
+                used = drawn[:1] + [svg for svg in listed if svg in drawn[1:]]
+                rows = []
+                for svg in used:
+                    colour = listed[svg]
+                    cell = f'<span class="tr-swatch" style="background: {svg}"></span>{html.escape(str(colour["name"]))}'
+                    if "ral" in colour:
+                        cell += (
+                            f'<a class="tr-ral" href="{html.escape(str(colour["ral_url"]))}" target="_blank" rel="noopener">'
+                            f'RAL {colour["ral"]}<span class="tr-visually-hidden">, on RAL\'s website, in a new tab</span></a>'
+                        )
+                    if colour.get("note"):
+                        cell += f'<span class="tr-colour-note">{html.escape(str(colour["note"]))}</span>'
+                    rows.append(f"<tr><td>{cell}</td><td><code>{svg}</code></td></tr>")
+                cards.append(
+                    f'<div class="tr-variant"><div class="tr-variant-head">{head}</div>'
+                    f'<div class="tr-variant-pics">{pics}</div>'
+                    '<table class="tr-colours"><thead><tr><th scope="col">Colour</th><th scope="col">Drawn as</th></tr></thead>'
+                    f'<tbody>{"".join(rows)}</tbody></table></div>'
+                )
+            if club.get("combined"):
+                note = (
+                    "The women's badge above the men's, used only on this website, where men's and women's crews"
+                    " are counted together, as in the History page's league table."
+                )
+                alt = f"{name} women's and men's blade badges, the women's above"
+                cards.append(
+                    '<div class="tr-variant"><div class="tr-variant-head"><h3>Combined</h3></div>'
+                    f'<div class="tr-variant-pics">{picture(club["combined"], alt)}'
+                    f'<p class="tr-combined-note">{note}</p></div></div>'
+                )
+            out.append(f"## {name}\n\n`{code}`\n\n" f'<div class="tr-club-cards">{"".join(cards)}</div>\n')
         return "\n".join(out)

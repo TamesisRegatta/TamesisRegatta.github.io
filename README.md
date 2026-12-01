@@ -110,6 +110,7 @@ Its layouts are `cover` (with `draft: true` for a "not for circulation" band unt
 
 The clubs' blade badges in `docs/assets/img/blades/` are Fergus Cooper's personal project, hosted here because the History page uses them, and are dedicated by Fergus to the public domain under CC0 1.0, with the legal code beside them in `LICENSE`.
 Each SVG says so in a comment and in machine-readable `<metadata>`; give a new badge the same block.
+`clubs.yml` lists each club's named colours, its blade variants and their drawings, and where the details came from; its header explains the fields, and the build fails if a drawing uses a colour the club doesn't list.
 
 ## Third-party assets
 

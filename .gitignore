@@ -30,3 +30,7 @@ node_modules/
 # Environment Agency notices as received; the site publishes byte-identical
 # copies under docs/assets/ea/.
 /2026_EA_*.pdf
+
+# Finals video cards rendered by scripts/video/render_card.mjs: 4K PNG
+# sequences, for the video editor, not the site.
+/anim/

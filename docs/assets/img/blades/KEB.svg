@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100">
   <title>Keble blade</title>
-  <!-- Keble (KEB): white, a red chevron near the tip, pointing away from it. Drawn from the OURCs College Blade Colours chart (TT24). -->
+  <!-- Keble (KEB): white, a red chevron near the tip, pointing away from it. Drawn from the OURCs College Blade Colours chart (TT24), with the chevron's position and proportions measured from a photograph of a Keble blade. -->
   <!-- Dedicated to the public domain under CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ -->
   <metadata>
     <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:cc="http://creativecommons.org/ns#">
@@ -25,7 +25,8 @@
   <g clip-path="url(#badge)">
     <!-- Design -->
     <rect x="-4" y="-4" width="208" height="108" fill="#FFFFFF"/>
-    <path d="M13.6 -4H33.6L66 50 33.6 104H13.6L46 50Z" fill="#EB1C24"/>
+    <!-- The chevron: arms 22.5 wide along the blade, sloping 0.7 across per unit down, apex on the centre line -->
+    <path d="M21.2 -4H43.7L81.5 50 43.7 104H21.2L59 50Z" fill="#EB1C24"/>
     <!-- Finish: the same in every badge -->
     <rect width="200" height="100" fill="url(#sheen)"/>
     <rect x="3" y="3" width="194" height="94" rx="6" fill="none" stroke="url(#bevel)" stroke-width="6"/>

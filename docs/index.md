@@ -14,6 +14,8 @@ Congratulations to Wolfson, winners of the women's event, and Keble, winners of 
 <div class="tr-blade-pic"><img src="/assets/img/blades/KEB.svg" alt="" width="200" height="100"><span class="tr-blade-variant">Keble: men's winners</span></div>
 </div>
 
+:fontawesome-brands-youtube: Watch the finals on YouTube: the [women's final<span class="tr-visually-hidden">, in a new tab</span>](https://www.youtube.com/watch?v=oGYJ-kV69CY){ target="_blank" rel="noopener" } and the [men's final<span class="tr-visually-hidden">, in a new tab</span>](https://www.youtube.com/watch?v=tFn4CejSZn0){ target="_blank" rel="noopener" }.
+
 All the results, and a league table of every regatta since 2022, are on the [History](history.md) page.
 
 We hope to see you in 2027.

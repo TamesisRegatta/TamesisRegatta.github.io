@@ -21,9 +21,11 @@ years:
     status: raced
     men:
       final: [Keble, Lady Margaret Hall]
+      final_video: https://www.youtube.com/watch?v=tFn4CejSZn0
       small_final: [Green Templeton, Mansfield]
     women:
       final: [Wolfson, St Antony's]
+      final_video: https://www.youtube.com/watch?v=oGYJ-kV69CY
       small_final: [St Edmund Hall, Magdalen]
   - year: 2025
     status: raced
